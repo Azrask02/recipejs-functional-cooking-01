@@ -1,0 +1,46 @@
+// Clear search
+function clearSearch() {
+    document.getElementById("search-input").value = "";
+}
+
+// Toggle favorite heart
+function toggleFavorite(btn) {
+    btn.textContent = btn.textContent === "🤍" ? "❤️" : "🤍";
+}
+
+// Toggle ingredients / steps
+function toggleSection(btn) {
+    let section = btn.nextElementSibling;
+
+    if (section.style.display === "block") {
+        section.style.display = "none";
+    } else {
+        section.style.display = "block";
+    }
+}
+
+// Filter recipes
+function filterRecipes(type) {
+    let cards = document.querySelectorAll(".recipe-card");
+
+    cards.forEach(card => {
+        if (type === "all" || card.dataset.type === type) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+// Sort recipes A-Z
+function sortRecipes() {
+    let list = document.getElementById("recipe-list");
+    let cards = Array.from(list.children);
+
+    cards.sort((a, b) => {
+        let nameA = a.querySelector("h3").textContent;
+        let nameB = b.querySelector("h3").textContent;
+        return nameA.localeCompare(nameB);
+    });
+
+    cards.forEach(card => list.append
